@@ -155,7 +155,7 @@ body.started::after{opacity:0.07}
 .cw-fade.show{opacity:1}
 
 /* ═════════════ SLOT MACHINE REVEAL ═════════════ */
-#slots{position:fixed;inset:0;z-index:46000;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;padding:2rem;overflow:hidden;opacity:1;transition:opacity 0s}
+#slots{position:fixed;inset:0;z-index:46000;background:#000;display:none;flex-direction:column;align-items:center;justify-content:flex-start;padding:2rem;overflow-y:auto;opacity:1;transition:opacity 0s}
 #slots.show{display:flex;opacity:1}
 #slots.gone{opacity:0;pointer-events:none;transition:opacity 1.2s ease;display:flex}
 
@@ -168,7 +168,7 @@ body.started::after{opacity:0.07}
 .sl-light-strip.bot{bottom:0;animation-direction:reverse}
 @keyframes sl-strip{0%,100%{opacity:0.2}50%{opacity:0.6}}
 
-.sl-content{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;max-width:900px;width:100%;padding:0 1rem}
+.sl-content{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;max-width:900px;width:100%;padding:0 1rem;margin:0 auto}
 
 .sl-eyebrow{font-family:'JetBrains Mono',monospace;font-size:0.5rem;letter-spacing:0.5em;text-transform:uppercase;color:var(--gold);opacity:0;animation:sl-up 0.9s ease 0.4s forwards;margin-bottom:1.4rem}
 .sl-question{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(1.4rem,3.6vw,2rem);text-align:center;line-height:1.3;color:var(--paper);max-width:600px;margin-bottom:0.6rem;opacity:0;animation:sl-up 1s ease 0.7s forwards;letter-spacing:-0.01em}
@@ -250,13 +250,14 @@ body.started::after{opacity:0.07}
 .sl-pull:disabled{opacity:0.4;cursor:not-allowed}
 
 /* result reveal panel */
-.sl-result{margin-top:2.4rem;text-align:center;opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1s ease;max-width:560px;pointer-events:none}
+.sl-result{margin-top:1.2rem;text-align:center;opacity:0;transform:translateY(16px);transition:opacity 1s ease,transform 1s ease;max-width:560px;pointer-events:none}
 .sl-result.show{opacity:1;transform:translateY(0);pointer-events:auto}
-.sl-result-pct{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(3.5rem,10vw,5.5rem);color:var(--crimson);letter-spacing:-0.04em;line-height:1;text-shadow:0 0 80px rgba(200,49,43,0.3)}
+.sl-result-pct{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.8rem,8vw,4.5rem);color:var(--crimson);letter-spacing:-0.04em;line-height:1;text-shadow:0 0 80px rgba(200,49,43,0.3)}
 .sl-result-pct sup{font-size:0.5em;vertical-align:super;font-weight:500;margin-left:-0.05em}
-.sl-result-text{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:clamp(1rem,2.4vw,1.18rem);color:var(--paper);line-height:1.6;margin-top:1.4rem;max-width:480px;margin-left:auto;margin-right:auto}
-.sl-result-meta{font-family:'JetBrains Mono',monospace;font-size:0.46rem;letter-spacing:0.34em;text-transform:uppercase;color:var(--grey3);margin-top:1.6rem;line-height:2}
-.sl-result-cont{display:inline-flex;align-items:center;gap:0.8rem;padding:0.9rem 2.2rem;border:1px solid var(--gold);background:transparent;color:var(--paper);font-family:'JetBrains Mono',monospace;font-size:0.58rem;font-weight:500;letter-spacing:0.3em;text-transform:uppercase;cursor:pointer;margin-top:2.4rem;transition:all 0.3s;position:relative;overflow:hidden}
+.sl-result-text{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:clamp(0.9rem,2vw,1.05rem);color:var(--paper);line-height:1.5;margin-top:0.7rem;max-width:480px;margin-left:auto;margin-right:auto}
+.sl-result-meta{font-family:'JetBrains Mono',monospace;font-size:0.46rem;letter-spacing:0.34em;text-transform:uppercase;color:var(--grey3);margin-top:0.7rem;line-height:2}
+.sl-result-cont{display:inline-flex;align-items:center;gap:0.8rem;padding:0.9rem 2.2rem;border:1px solid var(--gold);background:transparent;color:var(--paper);font-family:'JetBrains Mono',monospace;font-size:0.58rem;font-weight:500;letter-spacing:0.3em;text-transform:uppercase;cursor:pointer;margin-top:1rem;transition:all 0.3s;position:relative;overflow:hidden}
+.sl-content.result-shown .sl-eyebrow,.sl-content.result-shown .sl-question,.sl-content.result-shown .sl-subq{opacity:0;height:0;margin:0;overflow:hidden;transition:opacity 0.4s ease,height 0.4s ease,margin 0.4s ease}
 .sl-result-cont::before{content:'';position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 0.3s ease}
 .sl-result-cont:hover::before{transform:scaleX(1)}
 .sl-result-cont:hover{color:var(--ink)}
@@ -384,7 +385,7 @@ section.cin-seq{min-height:100vh;display:flex;align-items:center;justify-content
 .sport-row.crimson .sport-bar-wrap{height:10px}
 .sport-row.crimson .sport-bar{background:linear-gradient(90deg,#ff3d2e,#ff5555);box-shadow:0 0 20px rgba(255,61,46,0.6)}
 .sport-pct{font-family:'Fraunces',serif;font-weight:600;font-size:1.6rem;color:var(--paper);text-align:right;letter-spacing:-0.02em;font-style:italic;font-variant-numeric:tabular-nums}
-.sport-pct sup{font-size:0.45em;color:var(--grey3);margin-left:1px;font-weight:500;font-style:normal}
+.sport-pct sup{font-size:0.6em;color:#ffffff;margin-left:1px;font-weight:500;font-style:normal}
 .sport-row.gold .sport-icon{border-color:var(--gold)}
 .sport-row.gold .sport-bar{background:linear-gradient(90deg,var(--gold),#dec07a);box-shadow:0 0 12px rgba(201,165,90,0.3)}
 .sport-row.gold.show .sport-icon{box-shadow:0 0 24px rgba(201,165,90,0.2)}
@@ -623,7 +624,7 @@ section.cin-seq{min-height:100vh;display:flex;align-items:center;justify-content
 
 /* COLUMN CHART */
 .col-chart-wrap{max-width:720px;margin:3.5rem auto 0;padding:0 1rem}
-.col-chart-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.44rem;letter-spacing:.4em;text-transform:uppercase;color:var(--grey3);text-align:center;margin-bottom:1.8rem}
+.col-chart-eyebrow{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.1rem,2.5vw,1.6rem);letter-spacing:-.01em;color:var(--paper);text-align:center;margin-bottom:2rem;transform:translateY(-50px)}
 .col-chart{display:flex;align-items:flex-end;justify-content:center;gap:.5rem;height:260px;position:relative;border-bottom:1px solid rgba(244,240,230,.12)}
 .col-item{flex:1;max-width:100px;display:flex;flex-direction:column;align-items:center}
 .col-bar-wrap{width:100%;flex:1;display:flex;align-items:flex-end}
@@ -631,7 +632,7 @@ section.cin-seq{min-height:100vh;display:flex;align-items:center;justify-content
 .col-bar.au{background:linear-gradient(180deg,#ff5a52,var(--crimson));box-shadow:0 -4px 24px rgba(200,49,43,.4)}
 .col-val{font-family:'Fraunces',serif;font-weight:600;font-style:italic;font-size:.7rem;color:var(--paper);white-space:nowrap;text-align:center;padding-top:.5rem}
 .col-val.au{color:var(--crimson)}
-.col-flag{font-family:'JetBrains Mono',monospace;font-size:.32rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grey3);text-align:center;line-height:1.4;padding-top:.2rem}
+.col-flag{font-family:'JetBrains Mono',monospace;font-size:.32rem;letter-spacing:.06em;text-transform:uppercase;color:var(--grey3);text-align:center;line-height:1.4;padding-top:.2rem;height:4rem;min-height:4rem;overflow:hidden}
 .col-flag.au{color:var(--crimson);font-weight:600}
 .col-bar .col-top-label{position:absolute;top:-1.6rem;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:.33rem;letter-spacing:.05em;color:var(--grey3);white-space:nowrap;opacity:0;transition:opacity .4s .8s}
 .col-bar.grew .col-top-label{opacity:1}
@@ -736,7 +737,7 @@ section.cin-seq{min-height:100vh;display:flex;align-items:center;justify-content
 .col-flag{font-size:0.85rem!important;letter-spacing:0.04em!important}
 .col-val{font-size:0.92rem!important;letter-spacing:0.04em!important}
 .col-top-label{font-size:0.85rem!important;letter-spacing:0.04em!important}
-.col-chart-eyebrow{font-size:0.88rem!important;letter-spacing:0.24em!important}
+.col-chart-eyebrow{font-size:clamp(1.1rem,2.5vw,1.6rem)!important;letter-spacing:-0.01em!important}
 .risk-desc{font-size:0.95rem!important;line-height:1.8!important}
 .esc-label{font-size:1.05rem!important;line-height:1.3!important}
 .esc-sub{font-size:0.65rem!important;letter-spacing:0.2em!important}
@@ -807,14 +808,14 @@ section.cin-seq{min-height:100vh;display:flex;align-items:center;justify-content
 .hineq-src{font-family:'JetBrains Mono',monospace;font-size:.42rem;letter-spacing:.3em;text-transform:uppercase;color:var(--grey3);margin-top:2rem;text-align:center;line-height:1.9}
 
 /* ═════════════ RISKS / HUB + SPOKE ═════════════ */
-.hub-sec{padding:7rem 1.5rem;background:linear-gradient(180deg,#06090f 0%,#040608 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:100vh}
+.hub-sec{padding:7rem 1.5rem;background:linear-gradient(180deg,#06090f 0%,#040608 100%);position:relative;overflow:visible;display:flex;align-items:center;justify-content:center;min-height:100vh}
 .hub-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(200,49,43,.08) 0%,transparent 55%);pointer-events:none}
 .hub-content{max-width:1000px;width:100%;position:relative;z-index:2}
 .hub-hdr{text-align:center;margin-bottom:3rem}
 .hub-diagram{position:relative;width:100%;max-width:700px;margin:0 auto}
-.hub-svg-wrap{width:100%;aspect-ratio:1/1;position:relative}
+.hub-svg-wrap{width:100%;aspect-ratio:700/650;position:relative}
 .hub-svg-wrap svg{width:100%;height:100%;display:block}
-.hub-centre{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:5}
+.hub-centre{position:absolute;top:46.15%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;z-index:5}
 .hub-centre-label{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(.9rem,2.2vw,1.2rem);color:var(--paper);letter-spacing:-.02em;line-height:1.2}
 .hub-centre-sub{font-family:'JetBrains Mono',monospace;font-size:.36rem;letter-spacing:.25em;text-transform:uppercase;color:var(--crimson);margin-top:.3rem}
 .hub-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:2.4rem}
@@ -1166,9 +1167,10 @@ body.started #footer-ticker{display:flex}
           <div class="col-flag">&#127468;&#127463;<br>United Kingdom</div>
         </div>
       </div>
+      <p style="font-family:'JetBrains Mono',monospace;font-size:.38rem;letter-spacing:.28em;text-transform:uppercase;color:var(--grey3);text-align:center;margin-top:1.2rem">Source &middot; H2 Gambling Capital &middot; Global Gambling Report 2023</p>
     </div>
 
-    <p class="pull rv d5" style="text-align:center;max-width:640px;margin-left:auto;margin-right:auto;margin-top:3.4rem">"This is literally a social pandemic and a social holocaust happening on our watch," - Tim Costello</p>
+    <p class="pull rv d5" style="text-align:center;max-width:640px;margin-left:auto;margin-right:auto;margin-top:3.4rem">"This is literally a social pandemic and a social holocaust happening on our watch," - Tim Costello, Alliance for Gambling Reform Chief Advocate</p>
   </div>
 </section>
 
@@ -1218,7 +1220,7 @@ body.started #footer-ticker{display:flex}
 
     <div class="hub-diagram rv d3">
       <div class="hub-svg-wrap">
-        <svg viewBox="-30 -30 560 560" xmlns="http://www.w3.org/2000/svg" id="hubSvg">
+        <svg viewBox="-100 -50 700 650" xmlns="http://www.w3.org/2000/svg" id="hubSvg">
           <defs>
             <radialGradient id="hubGrad" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stop-color="#c8312b" stop-opacity="0.35"/>
@@ -1394,6 +1396,7 @@ body.started #footer-ticker{display:flex}
         <div class="sport-pct" data-target="4">4<sup>%</sup></div>
       </div>
     </div>
+    <p style="font-family:'JetBrains Mono',monospace;font-size:.744rem;letter-spacing:.28em;text-transform:uppercase;color:var(--grey3);margin-top:1.8rem;text-align:center;line-height:2">Source &middot; Australian Institute of Family Studies &middot; AusPlay 2023 &middot; AGRC</p>
   </div>
 </section>
 
@@ -1607,7 +1610,7 @@ body.started #footer-ticker{display:flex}
       </div>
     </div>
 
-    <p style="font-family:'JetBrains Mono',monospace;font-size:0.46rem;letter-spacing:0.32em;text-transform:uppercase;color:var(--grey3);margin-top:2.4rem;text-align:center;line-height:1.9" class="rv d4">Source · Australian Institute of Family Studies · Australian Gambling Research Centre · ABS</p>
+    <p style="font-family:'JetBrains Mono',monospace;font-size:0.62rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--grey2);margin-top:2.4rem;text-align:center;line-height:1.9" class="rv d4">Source · Australian Institute of Family Studies · Australian Gambling Research Centre · ABS</p>
   </div>
 </section>
 
@@ -1801,21 +1804,6 @@ body.started #footer-ticker{display:flex}
       <!-- progress bar -->
       <div class="frm-pb"><div class="frm-pf" id="frmPf"></div></div>
 
-      <!-- side rail -->
-      <div class="frm-rail">
-        <div class="frm-rail-item active" data-fi="0">
-          <span class="frm-rail-lbl">Access</span>
-          <div class="frm-rail-dot"></div>
-        </div>
-        <div class="frm-rail-item" data-fi="1">
-          <span class="frm-rail-lbl">Literacy</span>
-          <div class="frm-rail-dot"></div>
-        </div>
-        <div class="frm-rail-item" data-fi="2">
-          <span class="frm-rail-lbl">Ottawa</span>
-          <div class="frm-rail-dot"></div>
-        </div>
-      </div>
 
       <!-- ── PANEL 0: IMPROVING ACCESS TO HEALTHCARE ── -->
       <div class="frm-panel active" id="frm-0">
@@ -1873,7 +1861,7 @@ body.started #footer-ticker{display:flex}
           </div>
           <div class="frm-acts">
             <div class="frm-act"><div class="frm-act-dot"></div><div class="frm-act-body"><span class="frm-act-txt">Compulsory gambling module in Year 7 HPE</span><span class="frm-act-sub">Covering expected-loss mathematics, conditioning mechanisms, and the product status of betting. Resources also provided for addiction. </span></div></div>
-            <div class="frm-act"><div class="frm-act-dot"></div><div class="frm-act-body"><span class="frm-act-txt">Redesign warning labels on the tobacco model</span><span class="frm-act-sub">The current "Gamble Responsibly" label is industry-drafted and evidence shows zero behaviour-change effect. Replace it with red warning labels.</span></div></div>
+            <div class="frm-act"><div class="frm-act-dot"></div><div class="frm-act-body"><span class="frm-act-txt">Redesign warning labels on the tobacco model</span><span class="frm-act-sub">The current "Gamble Responsibly" label is industry-drafted and evidence shows zero behaviour-change effect. Replace it with red warning labels. (YouGov, 2019)</span></div></div>
             <div class="frm-act"><div class="frm-act-dot"></div><div class="frm-act-body"><span class="frm-act-txt">Ban live-sport advertising before 8:30pm</span><span class="frm-act-sub">Children watching Saturday sport are exposed to odds displays and betting promotions as a routine part of the broadcast.</span></div></div>
             <div class="frm-act"><div class="frm-act-dot"></div><div class="frm-act-body"><span class="frm-act-txt">Any anti-gambling advertisement to use clear and simple language and avoid jargon</span><span class="frm-act-sub">Younger children may not understand complex language or industry jargon used in anti-gambling advertisements.</span></div></div>
           </div>
@@ -1948,13 +1936,19 @@ body.started #footer-ticker{display:flex}
     <div style="max-width:780px;margin:4rem auto 0;padding-top:3rem;border-top:1px solid var(--rule)" class="rv d5">
       <div style="font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:1.6rem">References</div>
       <div style="display:flex;flex-direction:column;gap:.9rem">
+        <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">American Psychiatric Association. (2013). <em style="font-style:italic;font-family:'Fraunces',serif">Diagnostic and Statistical Manual of Mental Disorders</em> (5th ed.). APA.</p>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">Australian Bureau of Statistics. (n.d.). ABS datasets (as cited in the brief).</p>
         <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">Australian Centre for Disease Control. (2024). <em style="font-style:italic;font-family:'Fraunces',serif">Establishment and strategic priorities</em>. Australian Government.</p>
         <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">Australian Communications and Media Authority. (2023). <em style="font-style:italic;font-family:'Fraunces',serif">Gambling advertising in broadcast media: Research report</em>. ACMA.</p>
         <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">Australian Institute of Family Studies. (2023). <em style="font-style:italic;font-family:'Fraunces',serif">National Gambling Trends Study: Young people and gambling</em>. AIFS.</p>
         <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">Australian Institute of Health and Welfare. (2023). <em style="font-style:italic;font-family:'Fraunces',serif">Gambling in Australia</em>. AIHW. https://www.aihw.gov.au/reports/alcohol/gambling-in-australia</p>
         <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">Australian Gambling Research Centre. (2024). <em style="font-style:italic;font-family:'Fraunces',serif">Youth gambling in Australia: Prevalence, harms and help-seeking</em>. AGRC.</p>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">Gambling Research Australia. (n.d.). Research evidence summaries (as cited in the brief).</p>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">Gambler's Help. (2019-2023). De-identified testimonial records.</p>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">H2 Gambling Capital. (2023). <em style="font-style:italic;font-family:'Fraunces',serif">Global Gambling Report 2023</em>.</p>
         <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">Hing, N., Russell, A. M. T., Browne, M., &amp; Rawat, V. (2022). Who experiences gambling-related harm? <em style="font-style:italic;font-family:'Fraunces',serif">Journal of Gambling Studies, 38</em>(1), 289–310. https://doi.org/10.1007/s10899-020-09997-2</p>
         <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">Productivity Commission. (2010). <em style="font-style:italic;font-family:'Fraunces',serif">Gambling (Report No. 50)</em>. Australian Government. https://www.pc.gov.au/inquiries/completed/gambling-2010</p>
+        <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">Sport Australia. (2023). <em style="font-style:italic;font-family:'Fraunces',serif">AusPlay</em>.</p>
         <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">Thomas, S. L., Bestman, A., Pitt, H., Derevensky, J., &amp; Randle, M. (2023). Gambling as a public health emergency: The case for urgent policy reform. <em style="font-style:italic;font-family:'Fraunces',serif">Public Health Research &amp; Practice, 33</em>(1). https://doi.org/10.17061/phrp3312302</p>
         <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">Victorian Responsible Gambling Foundation. (2023). <em style="font-style:italic;font-family:'Fraunces',serif">Victorian Population Gambling and Health Study 2018–2023</em>. VRGF.</p>
         <p style="font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--grey);line-height:1.75;letter-spacing:.02em">World Health Organization. (2008). <em style="font-style:italic;font-family:'Fraunces',serif">Closing the gap in a generation: Health equity through action on the social determinants of health</em>. WHO Press.</p>
@@ -2190,11 +2184,13 @@ body.started #footer-ticker{display:flex}
 ══════════════════════════════════════════════════ */
 function beginExperience(){
   const sp = document.getElementById('splash');
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  showHISlide();
   sp.classList.add('gone');
   setTimeout(() => {
     sp.style.display = 'none';
-    showHISlide();
-  }, 1400);
+  }, 1900);
 }
 
 function showHISlide(){
@@ -2368,7 +2364,9 @@ function pullLever(){
     document.getElementById('slDisplay').textContent = '33.8% gamble';
     bigClunkSound();
     setTimeout(() => {
-      document.getElementById('slResult').classList.add('show');
+      const res = document.getElementById('slResult');
+      res.classList.add('show');
+      document.querySelector('.sl-content').classList.add('result-shown');
       animatePctCount();
     }, 600);
   }, durations[2] + 200);
@@ -2402,16 +2400,20 @@ function animatePctCount(){
 }
 
 function afterSlots(){
-  const sl = document.getElementById('slots');
-  sl.classList.add('gone');
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;z-index:55000;background:#000;opacity:0;transition:opacity 0.5s ease;pointer-events:all';
+  document.body.appendChild(overlay);
+  requestAnimationFrame(() => { overlay.style.opacity = '1'; });
   setTimeout(() => {
+    const sl = document.getElementById('slots');
     sl.style.display = 'none';
-    // next section will go here
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
     document.body.style.overflowY = 'auto';
-    // smooth scroll to first content section if exists
-    const next = document.getElementById('s1');
-    if (next) next.scrollIntoView({ behavior: 'smooth' });
-  }, 1200);
+    window.scrollTo(0, 0);
+    overlay.style.opacity = '0';
+    setTimeout(() => overlay.remove(), 900);
+  }, 550);
 }
 
 /* ═════════════════════════════════════════════════
@@ -2771,7 +2773,7 @@ const s2Obs = new IntersectionObserver((entries) => {
       s2Obs.disconnect();
     }
   });
-}, { threshold: 0.4 });
+}, { threshold: 0.05 });
 const s2 = document.getElementById('s2');
 if (s2) s2Obs.observe(s2);
 
